@@ -1,0 +1,44 @@
+import pandas as pd  # Import pandas library
+
+# Create a Series without custom index
+ser = pd.Series([10, 23, 56, 98, 66])
+print("Original Series:\n", ser)
+
+# Print the data type of elements in the Series
+print("Value of ser.dtype:", ser.dtype)
+
+# This line does nothing unless you print it
+print("Values as NumPy array:", ser.values)
+
+# Assign a name to the Series
+ser.name = "numbers"
+print("\nSeries after assigning name 'numbers':\n", ser)
+
+# Accessing values using default index
+print("\nAccessing specific elements:")
+print("Value at index 0:", ser[0])
+print("Value at index 3:", ser[3])
+print("Value at position 2 (using iloc):", ser.iloc[2])
+print("Value at position 1 (using iloc):", ser.iloc[1])
+
+# Accessing multiple values using iloc
+print("\nValues at positions 1, 3, 4:")
+print(ser.iloc[[1, 3, 4]])
+
+# Change the name of the Series
+ser.name = "calories"
+print("\nAfter changing series name:", ser.name)
+
+# Define a new list of custom indices
+index = ["apples", "mangoes", "bananas", "grapes", "strawBerry"]
+
+# ⚠️ ERROR FIX: You defined the index list but didn't assign it to the Series.
+# Assign new custom index to the Series
+ser.index = index
+
+# Print the new index
+print("New custom index:", ser.index)
+
+# Slicing using custom labels
+print("\nSlicing from 'bananas' to 'strawBerry':")
+print(ser["bananas":"strawBerry"])  # Includes both start and end labels
